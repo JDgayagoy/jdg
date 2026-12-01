@@ -1,78 +1,25 @@
-import { Bot, Network } from "lucide-react";
-
-const skillsList: { name: string; icon: string; noInvert?: boolean; medal?: string }[] = [
-    { name: "JavaScript", icon: "https://cdn.simpleicons.org/javascript", medal: "🥇" },
-    { name: "TypeScript", icon: "https://cdn.simpleicons.org/typescript", medal: "🥇" },
-    { name: "Python", icon: "https://cdn.simpleicons.org/python", medal: "🥇" },
-    { name: "TailwindCSS", icon: "https://cdn.simpleicons.org/tailwindcss" },
-    { name: "ReactJS", icon: "https://cdn.simpleicons.org/react" },
-    { name: "NextJS", icon: "https://cdn.simpleicons.org/nextdotjs/000000" },
-    { name: "Flutter", icon: "https://cdn.simpleicons.org/flutter" },
-    { name: "Postgresql", icon: "https://cdn.simpleicons.org/postgresql" },
-    { name: "MongoDB", icon: "https://cdn.simpleicons.org/mongodb" },
-    { name: "Supabase", icon: "https://cdn.simpleicons.org/supabase" },
-    { name: "PrismaORM", icon: "https://cdn.simpleicons.org/prisma/000000" },
-    { name: "Docker", icon: "https://cdn.simpleicons.org/docker" },
-    { name: "Kubernetes", icon: "https://cdn.simpleicons.org/kubernetes" },
-    { name: "n8n", icon: "https://cdn.simpleicons.org/n8n" },
-    { name: "Laravel", icon: "https://cdn.simpleicons.org/laravel" },
-    { name: "PHP", icon: "https://cdn.simpleicons.org/php" },
-    { name: "Electron", icon: "https://cdn.simpleicons.org/electron" },
-    { name: "Odoo", icon: "https://cdn.simpleicons.org/odoo" },
-    { name: "C++", icon: "https://cdn.simpleicons.org/cplusplus" },
-    { name: "C#", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg", noInvert: true, medal: "🥇" },
-    { name: "Git", icon: "https://cdn.simpleicons.org/git" },
-    { name: "GitLab", icon: "https://cdn.simpleicons.org/gitlab" },
-    { name: "Machine Learning", icon: "bot" },
-    { name: "Deep Learning", icon: "network" },
-    { name: "PyTorch", icon: "https://cdn.simpleicons.org/pytorch" },
-    { name: "Numpy", icon: "https://cdn.simpleicons.org/numpy" },
-    { name: "Pandas", icon: "https://cdn.simpleicons.org/pandas" },
-    { name: "ThreeJS", icon: "https://cdn.simpleicons.org/threedotjs/000000" }
+const groups = [
+  { label: "INFRASTRUCTURE & DEVOPS", number: "01", items: ["Linux / WSL", "Docker", "Git", "GitLab", "GitHub Actions", "CI/CD"] },
+  { label: "MONITORING & DATA", number: "02", items: ["Prometheus", "Grafana", "PostgreSQL", "Supabase", "MongoDB"] },
+  { label: "AUTOMATION & AI", number: "03", items: ["n8n", "Python", "AI workflows", "LLM applications"] },
 ];
+const development = ["TypeScript", "JavaScript", "React / Next.js", "Laravel / PHP", "C#", "C++", "Flutter"];
 
 export default function Skills() {
-    return (
-        <div className="relative w-full min-h-[250px] py-4">
-            <div className="px-4 flex flex-col mt-4">
-                <h2 className="text-[14px] font-jakarta mb-1" style={{ color: 'var(--accent)' }}>Core</h2>
-                <h1 className="font-semibold text-2xl leading-relaxed tracking-wide -mt-2 mb-6 transition-colors duration-300" style={{ color: 'var(--text-heading)' }}>Skills</h1>
-
-                <div className="flex flex-wrap gap-1 md:gap-2 w-full max-w-4xl mt-5">
-                    {skillsList.map((skill) => (
-                        <div
-                            key={skill.name}
-                            className="flex items-center gap-1 px-2 py-1 rounded-md border border-dashed transition-colors duration-300"
-                            style={{
-                                borderColor: 'var(--skill-border)',
-                                backgroundColor: 'var(--skill-bg)',
-                            }}
-                        >
-                            {skill.icon === "bot" ? (
-                                <Bot size={13} className="text-emerald-500" />
-                            ) : skill.icon === "network" ? (
-                                <Network size={13} className="text-emerald-500" />
-                            ) : (
-                                <img
-                                    src={skill.icon}
-                                    alt={skill.name}
-                                    className="w-4 h-4 object-contain"
-                                    style={skill.noInvert ? undefined : { filter: `invert(var(--icon-invert))` }}
-                                />
-                            )}
-                            <span className="text-[12px] font-bold font-sans transition-colors duration-300" style={{ color: 'var(--text-secondary)' }}>
-                                {skill.name}
-                            </span>
-                            {skill.medal && <span className="text-[10px] leading-none">{skill.medal}</span>}
-                        </div>
-                    ))}
-                </div>
+  return (
+    <section id="skills" className="border-b border-[var(--border-divider)] px-6 py-16 sm:px-10 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div><p className="section-eyebrow">03 / TOOLKIT</p><h2 className="section-title">Tools for the<br/>work that matters.</h2><p className="mt-4 max-w-sm text-sm leading-7 text-[var(--text-secondary)]">A practical toolkit across infrastructure, observability, data, and automation.</p></div>
+        <div className="divide-y divide-[var(--border-divider)] border-y border-[var(--border-divider)]">
+          {groups.map((group) => (
+            <div key={group.number} className="grid gap-3 py-5 sm:grid-cols-[190px_1fr] sm:gap-6">
+              <div className="flex items-center gap-3"><span className="font-mono text-[10px] text-[var(--accent)]">{group.number}</span><h3 className="font-mono text-[10px] tracking-[0.11em] text-[var(--text-muted)]">{group.label}</h3></div>
+              <ul className="flex flex-wrap gap-2">{group.items.map((item) => <li key={item} className="rounded border border-[var(--border-divider)] bg-[var(--surface-card)] px-2.5 py-1.5 text-xs text-[var(--text-heading)]">{item}</li>)}</ul>
             </div>
-
-            <div className="absolute -top-[50%] left-0 h-[100%] w-px" style={{ background: `linear-gradient(to bottom, transparent, var(--border-divider), transparent)` }} />
-            <div className="absolute -top-[50%] right-0 h-[100%] w-px" style={{ background: `linear-gradient(to bottom, transparent, var(--border-divider), transparent)` }} />
-
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-screen h-px pointer-events-none" style={{ background: `linear-gradient(to right, transparent, var(--border-divider), transparent)` }} />
+          ))}
+          <details className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between text-sm text-[var(--text-secondary)]"><span>Also builds with</span><span className="font-mono text-xs text-[var(--accent)] group-open:rotate-45 transition">+</span></summary><ul className="mt-4 flex flex-wrap gap-2">{development.map((item) => <li key={item} className="rounded border border-[var(--border-divider)] px-2.5 py-1.5 text-xs text-[var(--text-muted)]">{item}</li>)}</ul></details>
         </div>
-    )
+      </div>
+    </section>
+  );
 }
