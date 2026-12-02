@@ -28,24 +28,24 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL('https://jdgayagoy.is-a.dev'),
   title: {
-    default: "John David Gayagoy — FullStack & Automation Developer",
+    default: "John David Gayagoy — Junior DevOps Engineer",
     template: "%s | John David Gayagoy",
   },
-  description: "John David Gayagoy is a FullStack Developer and Automation Practitioner based in the Philippines. Building web apps, automation tools, and robotics projects.",
-  keywords: ["John David Gayagoy", "FullStack Developer", "Automation Developer", "Philippines", "Web Developer", "Robotics"],
+  description: "Junior DevOps Engineer in the Philippines focused on system administration, systems engineering, and AI automation.",
+  keywords: ["John David Gayagoy", "Junior DevOps Engineer", "System Administration", "Systems Engineering", "AI Automation", "Philippines"],
   authors: [{ name: "John David Gayagoy", url: "https://jdgayagoy.is-a.dev" }],
   openGraph: {
     type: "website",
     url: "https://jdgayagoy.is-a.dev",
-    title: "John David Gayagoy — FullStack & Automation Developer",
-    description: "John David Gayagoy is a FullStack Developer and Automation Practitioner based in the Philippines. Building web apps, automation tools, and robotics projects.",
+    title: "John David Gayagoy — Junior DevOps Engineer",
+    description: "Junior DevOps Engineer focused on system administration, systems engineering, and AI automation.",
     siteName: "John David Gayagoy",
     images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "John David Gayagoy — FullStack & Automation Developer",
-    description: "John David Gayagoy is a FullStack Developer and Automation Practitioner based in the Philippines.",
+    title: "John David Gayagoy — Junior DevOps Engineer",
+    description: "Junior DevOps Engineer in the Philippines focused on system administration, systems engineering, and AI automation.",
     images: ["/opengraph-image"],
   },
   icons: {
@@ -72,8 +72,8 @@ export default function RootLayout({
               "@type": "Person",
               "name": "John David Gayagoy",
               "url": "https://jdgayagoy.is-a.dev",
-              "jobTitle": "FullStack Developer",
-              "description": "FullStack Developer, Automation Practitioner, and Robotics Enthusiast based in the Philippines.",
+              "jobTitle": "Junior DevOps Engineer",
+              "description": "Junior DevOps Engineer focused on system administration, systems engineering, and AI automation in the Philippines.",
               "sameAs": [
                 "https://linkedin.com/in/johndavidgayagoy",
                 "https://github.com/JDgayagoy"

@@ -1,109 +1,30 @@
-"use client";
+import { Activity, Bot, Boxes } from "lucide-react";
 
-import { Coffee, Bookmark } from "lucide-react";
-import { motion } from "framer-motion";
+const pillars = [
+  { icon: Boxes, title: "Systems first", detail: "Linux, databases, containers, and the fundamentals that keep services dependable." },
+  { icon: Activity, title: "Observable by design", detail: "Make service health visible through useful metrics, logs, and clear operational signals." },
+  { icon: Bot, title: "Automation with purpose", detail: "Use scripts and AI-assisted workflows to reduce repetitive operational work." },
+];
 
 export default function Aboutme() {
-    const playSound = () => {
-        const audio = new Audio('/sound/New_Project.wav');
-        audio.play().catch(e => console.error("Audio play failed:", e));
-    };
-
-    return (
-        <section className="relative mt-15 h-auto w-full px-4 py-4 md:py-8">
-            <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="font-semibold text-3xl md:text-4xl lg:text-5xl leading-relaxed tracking-tight transition-colors duration-300"
-                style={{ color: 'var(--text-heading)' }}
-            >
-                John David Gayagoy
-            </motion.h1>
-            <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-                className="font-jakarta text-base md:text-xl font-light leading-relaxed tracking-normal -mt-1 transition-colors duration-300"
-                style={{ color: 'var(--text-secondary)' }}
-            >
-                FullStack Developer • Automation Practitioner • Robotics Enthusiast
-            </motion.h2>
-
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
-                className="flex flex-wrap items-center gap-3 mt-4"
-            >
-                <a
-                    href="https://linkedin.com/in/johndavidgayagoy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={playSound}
-                    className="relative flex items-center gap-2 cursor-pointer select-none active:translate-y-[3px] transition-all duration-75 no-underline"
-                    style={{
-                        padding: "6px 12px",
-                        color: "var(--btn-blue-text)",
-                        background: `linear-gradient(160deg, var(--btn-blue-from) 0%, var(--btn-blue-to) 100%)`,
-                        borderRadius: "12px",
-                        boxShadow: `
-                            0 1px 0 rgba(255,255,255,0.25) inset,
-                            0 -1px 0 rgba(0,0,0,0.1) inset,
-                            0 6px 0 var(--btn-blue-shadow1),
-                            0 7px 0 var(--btn-blue-shadow2),
-                            0 10px 14px rgba(0,0,0,0.12)
-                        `,
-                        border: `1.5px solid var(--btn-blue-border)`,
-                        fontFamily: "Inter, system-ui, sans-serif",
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        letterSpacing: "0.05em",
-                    }}
-                >
-                    <Bookmark size={14} strokeWidth={2.5} /> Open to Work
-                </a>
-                <span className="font-bold transition-colors duration-300" style={{ color: 'var(--text-secondary)' }}>or</span>
-                <a
-                    href="mailto:johndavidgayagoy@gmail.com"
-                    onClick={playSound}
-                    className="relative flex items-center gap-2 cursor-pointer select-none active:translate-y-[3px] transition-all duration-75 no-underline"
-                    style={{
-                        padding: "6px 12px",
-                        color: "var(--btn-green-text)",
-                        background: `linear-gradient(160deg, var(--btn-green-from) 0%, var(--btn-green-to) 100%)`,
-                        borderRadius: "12px",
-                        boxShadow: `
-                            0 1px 0 rgba(255,255,255,0.5) inset,
-                            0 -1px 0 rgba(0,0,0,0.06) inset,
-                            0 6px 0 var(--btn-green-shadow1),
-                            0 7px 0 var(--btn-green-shadow2),
-                            0 10px 14px rgba(0,0,0,0.12)
-                        `,
-                        border: `1.5px solid var(--btn-green-border)`,
-                        fontFamily: "Inter, system-ui, sans-serif",
-                        fontSize: "12px",
-                        fontWeight: 700,
-                        letterSpacing: "0.05em",
-                    }}
-                >
-                    <Coffee size={14} strokeWidth={2.5} /> Email me
-                </a>
-            </motion.div>
-
-            <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-                className="font-light text-lg md:text-xl leading-relaxed tracking-wider mt-8 transition-colors duration-300"
-                style={{ color: 'var(--text-secondary)' }}
-            >
-            I'm JD, a full-stack developer who loves turning ideas into working software — from ERP systems to AI-powered apps — using React, Next.js, Laravel, C#, Python, PHP, and C++.
-             </motion.h2>
-
-            {/* Horizontal lines */}
-            <div className="absolute -top-[40%] left-0 h-[240%] w-px" style={{ background: `linear-gradient(to bottom, transparent, var(--border-divider), transparent)` }} />
-            <div className="absolute -top-[40%] right-0 h-[240%] w-px" style={{ background: `linear-gradient(to bottom, transparent, var(--border-divider), transparent)` }} />
-        </section >
-    );
+  return (
+    <section id="about" className="border-b border-[var(--border-divider)] px-6 py-16 sm:px-10 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <div>
+          <p className="section-eyebrow">04 / APPROACH</p>
+          <h2 className="section-title">How I think<br/>about systems.</h2>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-[var(--text-secondary)]">I&apos;m JD—a Computer Science graduate who enjoys connecting infrastructure, software, and practical automation.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {pillars.map(({ icon: Icon, title, detail }, index) => (
+            <article key={title} className="rounded-lg border border-[var(--border-divider)] bg-[var(--surface-card)] p-5 transition hover:-translate-y-1 hover:border-[var(--accent)]">
+              <div className="mb-7 flex items-center justify-between"><Icon size={19} className="text-[var(--accent)]"/><span className="font-mono text-[10px] text-[var(--text-muted)]">0{index + 1}</span></div>
+              <h3 className="text-sm font-semibold text-[var(--text-heading)]">{title}</h3>
+              <p className="mt-2 text-xs leading-6 text-[var(--text-secondary)]">{detail}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

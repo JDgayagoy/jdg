@@ -1,5 +1,3 @@
-import Image from "next/image";
-import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Aboutme from "./components/Aboutme";
 import Socials from "./components/Socials";
@@ -9,24 +7,23 @@ import Project from "./components/Project";
 import Certification from "./components/Certification";
 import Github from "./components/Github";
 import Footer from "./components/Footer";
-import RippleBackground from "./components/RippleBackground";
+import Navbar from "./components/Navbar";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center font-sans transition-colors duration-300">
-      <RippleBackground />
-      <main className="relative z-1 top-0 h-full flex flex-1 w-full max-w-3xl flex-col items-center sm:items-start">
-        <Navbar />
+    <div className="min-h-screen flex-1 font-sans transition-colors duration-300">
+      <Navbar />
+      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-col">
         <Hero />
-        <Aboutme />
-        <Socials />
+        <Project />
         <Career />
         <Skills />
-        <Project />
-        <Github />
+        <Aboutme />
         <Certification />
-        <Footer />
+        <Github />
+        <Socials />
       </main>
+      <Footer />
     </div>
   );
 }
